@@ -1,25 +1,27 @@
 #pragma once
-
 class Course;
 
 #include <string>
 #include <vector>
 
-class Student {
-public:
-    explicit Student(const std::string& name);
-    virtual ~Student() = default;
+class Student{
+    public:
+        explicit Student(const std::string& name);
+        virtual ~Student();
 
-    void enroll(Course* c);
+        Student(const Student&) = delete;
+        Student& operator=(const Student&) = delete;
 
-    const std::string& getName() const;
-    const std::vector<Course*>& getCourses() const;
-    int getCourseCount() const;
-
-    virtual std::string getStatus() const = 0; 
-    virtual int getTuition() const = 0;
-
-private:
-    std::string name_;
-    std::vector<Course*> courses_;
+        void enroll(Course* c);
+        const std::string& getName() const;
+        const std::vector<Course*>& getCourses() const;
+        int getCourseCount() const;
+        
+        virtual std::string getStatus() const = 0;
+        virtual int getTuition() const = 0;
+        static int getCount();
+    private:
+        static int count_;
+        std::string name_;
+        std::vector<Course*> courses_;
 };

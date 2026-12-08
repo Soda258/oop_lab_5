@@ -6,13 +6,12 @@
 #include "BudgetStudent.h"
 #include "PaidStudent.h"
 
-int main(){
-    std::cout << Professor::getCount() << "\n";
-    {
-        Professor ivanov("Ivanov");
-        Professor petrova("Petrova");
-        std::cout << Professor::getCount() << "\n";
-    }
-    std::cout << Professor::getCount() << "\n";
-    return 0;
+int main() {
+ std::cout << Student::getCount() << "\n"; // 0
+ {
+ BudgetStudent alice("Alice", 10000);
+ PaidStudent bob("Bob", 200000);
+ std::cout << Student::getCount() << "\n"; // 2
+ }
+ std::cout << Student::getCount() << "\n"; // 0
 }
