@@ -1,5 +1,9 @@
+#include <string>
 #include "Student.h"
 #include "Course.h"
+
+#include "BudgetStudent.h"
+#include "PaidStudent.h"
 
 int Student::count_ = 0;
 
@@ -18,3 +22,9 @@ int Student::getCourseCount() const{
     return static_cast<int>(courses_.size());}
 
 int Student::getCount(){return count_;}
+
+std::string Student::getStatusSummary(){
+    return "Students: " + std::to_string(getCount()) 
+         + " (Budget: " + std::to_string(BudgetStudent::getCount()) 
+         + ", Paid: " + std::to_string(PaidStudent::getCount()) + ")";
+}

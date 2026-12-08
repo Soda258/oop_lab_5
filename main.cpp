@@ -7,11 +7,11 @@
 #include "PaidStudent.h"
 
 int main() {
- std::cout << Student::getCount() << "\n"; // 0
- {
- BudgetStudent alice("Alice", 10000);
- PaidStudent bob("Bob", 200000);
- std::cout << Student::getCount() << "\n"; // 2
- }
- std::cout << Student::getCount() << "\n"; // 0
+    {
+        BudgetStudent alice("Alice");
+        PaidStudent bob("Bob", 200000);
+        BudgetStudent ivan("Ivan");
+        std::cout << Student::getStatusSummary() << "\n";
+    }
+    std::cout << Student::getStatusSummary() << "\n";
 }

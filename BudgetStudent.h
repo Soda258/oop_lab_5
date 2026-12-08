@@ -2,14 +2,18 @@
 #include "Student.h"
 
 class BudgetStudent : public Student{
-public:
-    BudgetStudent(const std::string& name, int scholarship);
+    public:
+        explicit BudgetStudent(const std::string& name);
+        ~BudgetStudent();
 
-    std::string getStatus() const override;
-    int getTuition() const override;
-    
-    int getScholarship() const;
+        BudgetStudent(const BudgetStudent&) = delete;
+        BudgetStudent& operator = (const BudgetStudent&) = delete;
 
-private:
-    int scholarship_;
+        std::string getStatus() const override;
+        int getTuition() const override;
+
+        static int getCount();
+
+    private:
+        static int count_;
 };

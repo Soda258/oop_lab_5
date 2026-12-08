@@ -1,13 +1,19 @@
 #pragma once
 #include "Student.h"
 
-class PaidStudent : public Student{
-public:
-    PaidStudent(const std::string& name, int tuition);
+class PaidStudent : public Student {
+    public:
+        PaidStudent(const std::string& name, int tuition);
+        ~PaidStudent();
 
-    std::string getStatus() const override;
-    int getTuition() const override;
+        PaidStudent(const PaidStudent&) = delete;
+        PaidStudent& operator=(const PaidStudent&) = delete;
 
-private:
-    int tuition_;
+        std::string getStatus() const override;
+        int getTuition() const override;
+        
+        static int getCount();
+    private:
+        int tuition_;
+        static int count_;
 };
